@@ -1,0 +1,224 @@
+﻿<!--
+README – Déploiement GitHub Pages
+1. Créez un dépôt avec ces 4 fichiers à la racine : index.html, styles.css, templates.css, app.js.
+2. Poussez-les sur la branche main.
+3. Dans Settings → Pages → Build and deployment : Source = Deploy from a branch, Branch = main, Folder = / (root).
+4. Validez puis attendez la publication : https://<utilisateur>.github.io/<repo>/.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ForgeCV – Générateur de CV moderne</title>
+  <meta name="description" content="Créez un CV moderne en quelques minutes : éditeur en direct, 10 templates, export PDF et sauvegarde JSON." />
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="templates.css">
+</head>
+<body class="theme-dark">
+  <a class="skip-link" href="#editor">Aller à l’éditeur</a>
+  <header class="site-header" role="banner">
+    <div class="header__brand">
+      <div class="logo">ForgeCV</div>
+      <p class="tagline">Générateur de CV modernes</p>
+    </div>
+    <div class="header__actions" role="group" aria-label="Actions rapides">
+      <label class="theme-toggle" for="themeToggle">
+        <span class="visually-hidden">Basculer clair / sombre</span>
+        <input id="themeToggle" type="checkbox" aria-label="Basculer le thème">
+        <span class="theme-toggle__visual" aria-hidden="true"></span>
+      </label>
+      <div class="header__buttons">
+        <button type="button" class="btn btn-ghost" id="btnSample">Remplir un exemple</button>
+        <button type="button" class="btn" id="btnSaveJson">Sauvegarder JSON</button>
+        <label class="btn btn-outline" for="inputLoadJson">Charger JSON</label>
+        <input id="inputLoadJson" type="file" accept="application/json" class="visually-hidden">
+        <button type="button" class="btn btn-outline" id="btnReset">Réinitialiser</button>
+        <button type="button" class="btn btn-primary" id="btnPrint">Exporter PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app" id="app" role="main">
+    <div class="mobile-tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" id="tabEdit" data-target="editor">Éditer</button>
+      <button type="button" role="tab" aria-selected="false" id="tabPreview" data-target="preview">Aperçu</button>
+    </div>
+    <div class="workspace">
+      <aside class="panel panel--editor" id="editor" role="tabpanel" aria-labelledby="tabEdit">
+        <form id="cvForm" novalidate>
+          <section class="form-section">
+            <header>
+              <h2>Template &amp; Style</h2>
+              <p>Personnalise la présentation du CV.</p>
+            </header>
+            <div class="grid two">
+              <label for="selectTemplate">Template</label>
+              <select id="selectTemplate" name="template">
+                <option value="t-neo">Néo</option>
+                <option value="t-elegant">Élégant</option>
+                <option value="t-minimal">Minimal</option>
+                <option value="t-compact">Compact</option>
+                <option value="t-creative">Créatif</option>
+                <option value="t-contrast">Contrasté</option>
+                <option value="t-serif">Serif</option>
+                <option value="t-tech">Tech</option>
+                <option value="t-gradient">Gradient</option>
+                <option value="t-classic">Classique</option>
+              </select>
+              <label for="selectPalette">Palette</label>
+              <select id="selectPalette" name="palette">
+                <option value="default">Default</option>
+                <option value="ocean">Ocean</option>
+                <option value="sunset">Sunset</option>
+                <option value="forest">Forest</option>
+                <option value="royal">Royal</option>
+              </select>
+              <label for="inputFontFamily">Famille de police</label>
+              <input id="inputFontFamily" name="fontFamily" type="text" placeholder="Inter, system-ui, sans-serif" autocomplete="off">
+            </div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Identité</h2>
+              <p>Présente-toi en quelques lignes.</p>
+            </header>
+            <div class="grid two">
+              <label for="inputPhoto">Photo</label>
+              <input id="inputPhoto" name="photo" type="file" accept="image/*">
+              <label for="inputName">Nom complet</label>
+              <input id="inputName" name="name" type="text" required>
+              <label for="inputTitle">Titre professionnel</label>
+              <input id="inputTitle" name="title" type="text">
+              <label for="textareaSummary">Résumé</label>
+              <textarea id="textareaSummary" name="summary" rows="4" placeholder="Décris ton profil et ton objectif."></textarea>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Contacts</h2>
+              <p>Ajoute tes coordonnées clés.</p>
+            </header>
+            <div class="grid two">
+              <label for="inputEmail">Email</label>
+              <input id="inputEmail" name="email" type="email" autocomplete="email">
+              <label for="inputPhone">Téléphone</label>
+              <input id="inputPhone" name="phone" type="tel" autocomplete="tel">
+              <label for="inputWebsite">Site web</label>
+              <input id="inputWebsite" name="website" type="url">
+              <label for="inputLinkedin">LinkedIn</label>
+              <input id="inputLinkedin" name="linkedin" type="url">
+              <label for="inputGithub">GitHub</label>
+              <input id="inputGithub" name="github" type="url">
+              <label for="inputAddress">Adresse</label>
+              <input id="inputAddress" name="address" type="text" autocomplete="street-address">
+            </div>
+          </section>
+
+          <section class="form-section">
+            <header class="section-header">
+              <div>
+                <h2>Compétences</h2>
+                <p>Crée des chips avec niveau (0-5).</p>
+              </div>
+              <div class="stack">
+                <div class="grid two">
+                  <label for="skillLabel" class="visually-hidden">Nom de la compétence</label>
+                  <input id="skillLabel" type="text" placeholder="Compétence">
+                  <label for="skillLevel">Niveau</label>
+                  <input id="skillLevel" type="range" min="0" max="5" value="3">
+                </div>
+                <button type="button" class="btn btn-outline" id="btnAddSkill">Ajouter une compétence</button>
+              </div>
+            </header>
+            <div id="skillsList" class="skills-list" aria-live="polite"></div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Expériences</h2>
+              <p>Ajoute tes expériences professionnelles.</p>
+              <button type="button" class="btn btn-outline" data-add="experiences">Ajouter une expérience</button>
+            </header>
+            <div id="experienceList" class="list-editor" aria-live="polite"></div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Formations</h2>
+              <button type="button" class="btn btn-outline" data-add="education">Ajouter une formation</button>
+            </header>
+            <div id="educationList" class="list-editor" aria-live="polite"></div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Projets</h2>
+              <button type="button" class="btn btn-outline" data-add="projects">Ajouter un projet</button>
+            </header>
+            <div id="projectsList" class="list-editor" aria-live="polite"></div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Certificats</h2>
+              <button type="button" class="btn btn-outline" data-add="certificates">Ajouter un certificat</button>
+            </header>
+            <div id="certificatesList" class="list-editor" aria-live="polite"></div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Langues</h2>
+              <button type="button" class="btn btn-outline" data-add="languages">Ajouter une langue</button>
+            </header>
+            <div id="languagesList" class="list-editor" aria-live="polite"></div>
+          </section>
+
+          <section class="form-section">
+            <header>
+              <h2>Centres d’intérêt</h2>
+              <p>Liste séparée par des virgules.</p>
+            </header>
+            <textarea id="textareaInterests" rows="3" placeholder="Photographie, Trail, Lecture..." aria-label="Centres d’intérêt"></textarea>
+          </section>
+        </form>
+      </aside>
+
+      <section class="panel panel--preview" id="preview" role="tabpanel" aria-labelledby="tabPreview">
+        <div class="preview-wrapper">
+          <div class="preview-toolbar" aria-hidden="true">
+            <span>Prévisualisation A4</span>
+            <button type="button" class="btn btn-ghost" id="btnZoomOut" aria-label="Réduire l’aperçu">−</button>
+            <button type="button" class="btn btn-ghost" id="btnZoomIn" aria-label="Agrandir l’aperçu">+</button>
+          </div>
+          <div class="preview-stage" id="previewStage">
+            <article class="cv t-neo palette-default" id="cvPreview" aria-label="Aperçu du CV">
+              <header class="cv-header">
+                <div class="cv-photo" aria-hidden="true"></div>
+                <div class="cv-identity">
+                  <h1 class="cv-name">Nom &amp; prénom</h1>
+                  <p class="cv-title">Titre professionnel</p>
+                </div>
+              </header>
+              <section class="cv-section">
+                <h2>Résumé</h2>
+                <p>Commence par renseigner ton profil pour générer le CV.</p>
+              </section>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>ForgeCV — Générateur statique de CV. Fonctionne hors-ligne après chargement.</p>
+  </footer>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
